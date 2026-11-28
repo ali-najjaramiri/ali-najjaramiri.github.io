@@ -567,3 +567,50 @@ html { scroll-padding-top: 1.5rem; }
   hyphens: auto;
   -webkit-hyphens: auto;
 }
+
+/* ---------- Sidebar always fits the window (no scrolling) ---------- */
+/* Sizes scale with the window height, so the whole sidebar is visible
+   on any screen; they never grow past the original desktop sizes. */
+.sidebar {
+  overflow: hidden;
+  padding: clamp(.9rem, 4.4vh, 2.5rem) 2rem clamp(.8rem, 3.5vh, 2rem);
+}
+.portrait {
+  width: clamp(56px, 14.6vh, 132px);
+  height: clamp(56px, 14.6vh, 132px);
+  margin-bottom: clamp(.5rem, 2.5vh, 1.4rem);
+}
+.sidebar .site-name { font-size: clamp(1.2rem, 3.3vh, 1.85rem); margin-bottom: clamp(.2rem, .9vh, .5rem); }
+.site-role { font-size: clamp(.74rem, 1.6vh, .9rem); line-height: 1.4; margin-bottom: clamp(.6rem, 3.5vh, 2rem); }
+.nav-pages { margin-bottom: clamp(.5rem, 3.1vh, 1.75rem); }
+.nav-pages a { font-size: clamp(.82rem, 1.8vh, 1rem); padding-top: clamp(.08rem, .57vh, .32rem); padding-bottom: clamp(.08rem, .57vh, .32rem); }
+.nav-profiles { padding-top: clamp(.45rem, 2vh, 1.1rem); gap: clamp(.05rem, .45vh, .25rem) .75rem; }
+.nav-profiles a { font-size: clamp(.76rem, 1.6vh, .9rem); }
+.sidebar .theme-toggle { margin-top: auto; font-size: clamp(.74rem, 1.5vh, .85rem); padding: clamp(.2rem, .7vh, .4rem) .8rem; }
+.sidebar .nav-profiles { margin-bottom: clamp(.5rem, 2.5vh, 2.5rem); }
+
+/* very short windows (e.g. phones held sideways): drop the photo and role line */
+@media (max-height: 520px) {
+  .sidebar .portrait, .sidebar .site-role { display: none; }
+}
+/* phone drawer sits under the top bar, so size it to the remaining height */
+@media (max-width: 960px) {
+  .sidebar { height: calc(100vh - var(--topbar-h, 62px)); height: calc(100dvh - var(--topbar-h, 62px)); bottom: auto; }
+}
+@media (max-width: 960px) {
+  .sidebar { padding-top: clamp(.6rem, 3vh, 1.75rem); padding-bottom: clamp(.6rem, 2.5vh, 1.5rem); }
+  .portrait { width: clamp(52px, 11vh, 110px); height: clamp(52px, 11vh, 110px); margin-bottom: clamp(.4rem, 1.8vh, 1.1rem); }
+  .sidebar .site-name { font-size: clamp(1.1rem, 2.8vh, 1.6rem); }
+  .site-role { margin-bottom: clamp(.5rem, 2.4vh, 1.5rem); }
+  .nav-pages { margin-bottom: clamp(.4rem, 2.2vh, 1.4rem); }
+  .nav-pages a { padding-top: clamp(.05rem, .45vh, .3rem); padding-bottom: clamp(.05rem, .45vh, .3rem); }
+  .sidebar .nav-profiles { margin-bottom: clamp(.4rem, 2vh, 1.5rem); }
+}
+@media (max-height: 520px) {
+  .nav-pages a { font-size: .8rem; padding-top: 0; padding-bottom: 0; line-height: 1.35; }
+  .nav-profiles a { font-size: .74rem; line-height: 1.3; }
+  .sidebar .site-name { font-size: 1.05rem; }
+  .nav-pages { margin-bottom: .4rem; }
+  .nav-profiles { padding-top: .35rem; }
+  .sidebar .nav-profiles { margin-bottom: .4rem; }
+}
